@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
-<title>Fontery — Turn your handwriting into a font</title>
+<title>Fontery: turn your handwriting into a font</title>
 <style>
 :root {
     --bg: #05060f;
@@ -32,8 +32,8 @@
     --grad-soft: linear-gradient(120deg, rgba(123, 97, 255, .22), rgba(39, 224, 245, .10) 50%, rgba(255, 95, 162, .16));
     --shadow-panel: 0 34px 70px -34px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(255, 255, 255, .07);
     --shadow-pop: 0 40px 100px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(170, 180, 255, .14);
-    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --serif: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", "Liberation Serif", "DejaVu Serif", serif;
+    --serif: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", "Liberation Serif", "DejaVu Serif", serif;
     --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
     --ease: cubic-bezier(.2, .8, .2, 1);
   }
@@ -69,18 +69,37 @@
     background:
       radial-gradient(120% 90% at 50% 0%, #0d1030 0%, #070818 48%, #04050d 100%);
   }
+  /* Slow turning aurora sheet behind the orbs: a wide conic gradient, blurred and rotated. */
+  .bg::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 136vmax;
+    height: 136vmax;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(123, 97, 255, 0) 0deg, rgba(123, 97, 255, .34) 55deg, rgba(39, 224, 245, 0) 130deg, rgba(255, 95, 162, .3) 215deg, rgba(74, 168, 255, 0) 290deg, rgba(74, 168, 255, .28) 335deg, rgba(123, 97, 255, 0) 360deg);
+    filter: blur(56px);
+    opacity: .55;
+    transform: translate(-50%, -50%);
+    animation: auroraSpin 56s linear infinite;
+    will-change: transform;
+  }
   .orb {
     position: absolute;
     display: block;
     border-radius: 50%;
     opacity: .62;
+    filter: blur(8px);
     will-change: transform;
     transform: translate3d(0, 0, 0);
   }
-  .orb.o1 { width: 62vmax; height: 62vmax; left: -22vmax; top: -28vmax; background: radial-gradient(circle at 45% 45%, rgba(123, 97, 255, .85) 0%, rgba(123, 97, 255, .28) 34%, rgba(123, 97, 255, 0) 68%); animation: drift1 26s ease-in-out infinite alternate; }
-  .orb.o2 { width: 56vmax; height: 56vmax; right: -20vmax; top: -10vmax; background: radial-gradient(circle at 50% 50%, rgba(39, 224, 245, .65) 0%, rgba(74, 168, 255, .22) 36%, rgba(39, 224, 245, 0) 68%); animation: drift2 32s ease-in-out infinite alternate; }
-  .orb.o3 { width: 54vmax; height: 54vmax; left: 14vmax; bottom: -34vmax; background: radial-gradient(circle at 50% 50%, rgba(255, 95, 162, .55) 0%, rgba(255, 95, 162, .16) 38%, rgba(255, 95, 162, 0) 68%); animation: drift3 29s ease-in-out infinite alternate; }
-  .orb.o4 { width: 40vmax; height: 40vmax; right: 4vmax; bottom: -16vmax; background: radial-gradient(circle at 50% 50%, rgba(74, 168, 255, .5) 0%, rgba(74, 168, 255, .12) 40%, rgba(74, 168, 255, 0) 70%); animation: drift1 36s ease-in-out -8s infinite alternate-reverse; }
+  .orb.o1 { width: 62vmax; height: 62vmax; left: -22vmax; top: -28vmax; background: radial-gradient(circle at 45% 45%, rgba(123, 97, 255, .85) 0%, rgba(123, 97, 255, .28) 34%, rgba(123, 97, 255, 0) 68%); animation: drift1 22s ease-in-out infinite alternate; }
+  .orb.o2 { width: 56vmax; height: 56vmax; right: -20vmax; top: -10vmax; background: radial-gradient(circle at 50% 50%, rgba(39, 224, 245, .65) 0%, rgba(74, 168, 255, .22) 36%, rgba(39, 224, 245, 0) 68%); animation: drift2 27s ease-in-out infinite alternate; }
+  .orb.o3 { width: 54vmax; height: 54vmax; left: 14vmax; bottom: -34vmax; background: radial-gradient(circle at 50% 50%, rgba(255, 95, 162, .55) 0%, rgba(255, 95, 162, .16) 38%, rgba(255, 95, 162, 0) 68%); animation: drift3 25s ease-in-out infinite alternate; }
+  .orb.o4 { width: 40vmax; height: 40vmax; right: 4vmax; bottom: -16vmax; background: radial-gradient(circle at 50% 50%, rgba(74, 168, 255, .5) 0%, rgba(74, 168, 255, .12) 40%, rgba(74, 168, 255, 0) 70%); animation: drift4 31s ease-in-out -8s infinite alternate; }
+  .orb.o5 { width: 44vmax; height: 44vmax; left: 28vmax; top: 6vmax; background: radial-gradient(circle at 50% 50%, rgba(157, 255, 154, .3) 0%, rgba(74, 168, 255, .12) 40%, rgba(74, 168, 255, 0) 70%); animation: drift5 34s ease-in-out -6s infinite alternate; }
+  .orb.o6 { width: 48vmax; height: 48vmax; right: 2vmax; top: 24vmax; background: radial-gradient(circle at 50% 50%, rgba(255, 176, 110, .28) 0%, rgba(255, 95, 162, .12) 42%, rgba(255, 95, 162, 0) 70%); animation: drift6 30s ease-in-out -13s infinite alternate; }
   .bg-grid {
     position: absolute;
     inset: -2px;
@@ -98,14 +117,28 @@
   @keyframes drift1 { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(9vmax, 6vmax, 0) scale(1.12); } }
   @keyframes drift2 { from { transform: translate3d(0, 0, 0) scale(1.05); } to { transform: translate3d(-8vmax, 8vmax, 0) scale(.94); } }
   @keyframes drift3 { from { transform: translate3d(0, 0, 0) scale(.96); } to { transform: translate3d(10vmax, -7vmax, 0) scale(1.1); } }
+  @keyframes drift4 { from { transform: translate3d(0, 0, 0) scale(.92) rotate(0deg); } to { transform: translate3d(-7vmax, -6vmax, 0) scale(1.16) rotate(28deg); } }
+  @keyframes drift5 { from { transform: translate3d(-4vmax, 2vmax, 0) scale(.9); } to { transform: translate3d(7vmax, 9vmax, 0) scale(1.2); } }
+  @keyframes drift6 { from { transform: translate3d(4vmax, -3vmax, 0) scale(1.1); } to { transform: translate3d(-9vmax, 7vmax, 0) scale(.9); } }
+  @keyframes auroraSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+  @keyframes gradientFlow { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+  @keyframes btnFlow { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+  @keyframes sheen { 0% { transform: translateX(-150%) skewX(-18deg); } 55%, 100% { transform: translateX(280%) skewX(-18deg); } }
+  @keyframes borderGlow { from { border-color: rgba(160, 170, 255, .13); } to { border-color: rgba(150, 200, 255, .32); } }
+  @keyframes paperGlow {
+    from { box-shadow: 0 34px 64px -28px rgba(0, 0, 0, .9), 0 0 56px -20px rgba(80, 110, 255, .5), inset 0 1px 0 rgba(255, 255, 255, .8); }
+    to { box-shadow: 0 34px 68px -28px rgba(0, 0, 0, .9), 0 0 88px -14px rgba(110, 140, 255, .74), inset 0 1px 0 rgba(255, 255, 255, .88); }
+  }
+  @keyframes drawIn { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+  @keyframes squiggleGlow { from { filter: drop-shadow(0 0 6px rgba(60, 210, 245, .45)); } to { filter: drop-shadow(0 0 15px rgba(120, 130, 255, .85)); } }
 
   /* ---------- Shared bits ---------- */
   .kicker {
-    margin: 0 0 6px;
-    font-size: 10px;
-    font-weight: 750;
-    text-transform: uppercase;
-    letter-spacing: .2em;
+    margin: 0 0 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-style: italic;
+    letter-spacing: .025em;
     color: var(--cyan);
     line-height: 1.35;
   }
@@ -116,10 +149,12 @@
   }
   .grad-text {
     background: var(--grad);
+    background-size: 220% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
+    animation: gradientFlow 9s ease-in-out infinite alternate;
   }
   .btn {
     height: 42px;
@@ -151,12 +186,29 @@
   }
   .btn-ghost:hover:not(:disabled) { background: rgba(255, 255, 255, .1); border-color: var(--line-2); color: #fff; }
   .btn-grad {
+    position: relative;
+    overflow: hidden;
     background: var(--grad-btn);
+    background-size: 220% 100%;
+    animation: btnFlow 7s ease-in-out infinite alternate;
     color: #070a1c;
     box-shadow: 0 12px 28px -10px rgba(86, 120, 255, .7), inset 0 1px 0 rgba(255, 255, 255, .4);
   }
+  .btn-grad::after, .btn-download::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 42%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .4), transparent);
+    transform: translateX(-150%) skewX(-18deg);
+    animation: sheen 6.5s ease-in-out infinite;
+    pointer-events: none;
+  }
   .btn-grad:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 14px 34px -10px rgba(86, 140, 255, .8), inset 0 1px 0 rgba(255, 255, 255, .45); }
-  .btn-grad:disabled { background: rgba(255, 255, 255, .08); color: var(--muted); }
+  .btn-grad:disabled { background: rgba(255, 255, 255, .08); color: var(--muted); animation: none; }
+  .btn-grad:disabled::after { display: none; }
 
   /* ---------- App shell ---------- */
   .app {
@@ -191,6 +243,8 @@
     flex: 0 0 36px;
     border-radius: 12px;
     background: var(--grad);
+    background-size: 220% 220%;
+    animation: btnFlow 8s ease-in-out infinite alternate;
     box-shadow: 0 8px 22px -8px rgba(110, 120, 255, .9), inset 0 1px 0 rgba(255, 255, 255, .45);
     display: inline-flex;
     align-items: center;
@@ -198,17 +252,17 @@
     color: #080a1c;
   }
   .brand-mark svg { width: 22px; height: 22px; }
-  .brand-name { font-size: 22px; font-weight: 750; letter-spacing: -.035em; line-height: 1; color: #fff; }
+  .brand-name { font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: -.012em; line-height: 1; color: #fff; }
   .brand-tag {
-    font-size: 9px;
-    font-weight: 750;
-    text-transform: uppercase;
-    letter-spacing: .2em;
+    font-size: 11px;
+    font-weight: 600;
+    font-style: italic;
+    letter-spacing: .035em;
     color: var(--muted);
     border: 1px solid var(--line);
     border-radius: 99px;
-    padding: 4px 8px 4px 9px;
-    line-height: 1;
+    padding: 4px 10px 4px 10px;
+    line-height: 1.1;
     background: rgba(255, 255, 255, .03);
   }
 
@@ -264,14 +318,15 @@
     flex-direction: column;
     padding: 18px 14px 12px;
     border-radius: 26px;
+    animation: borderGlow 10s ease-in-out infinite alternate;
   }
   .sidebar-head { padding: 0 4px; }
   .sidebar-title {
     margin: 0 0 13px;
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -.025em;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -.012em;
     color: #fff;
   }
   .tabs {
@@ -293,8 +348,8 @@
     background: transparent;
     color: var(--muted);
     font-family: var(--sans);
-    font-size: 10.5px;
-    font-weight: 700;
+    font-size: 11.5px;
+    font-weight: 650;
     letter-spacing: .01em;
     cursor: pointer;
     touch-action: manipulation;
@@ -303,6 +358,8 @@
   .tab:hover { color: #fff; }
   .tab[aria-selected="true"] {
     background: linear-gradient(135deg, rgba(123, 97, 255, .95), rgba(74, 168, 255, .9));
+    background-size: 200% 200%;
+    animation: btnFlow 6s ease-in-out infinite alternate;
     color: #fff;
     box-shadow: 0 6px 16px -6px rgba(110, 110, 255, .8), inset 0 1px 0 rgba(255, 255, 255, .25);
   }
@@ -397,6 +454,8 @@
   .glyph-btn.is-warn:not(.is-active) { border-color: rgba(255, 200, 87, .5); background: rgba(255, 200, 87, .07); }
   .glyph-btn.is-active {
     background: linear-gradient(140deg, #8a72ff 0%, #48a8ff 55%, #2fe0f0 100%);
+    background-size: 200% 200%;
+    animation: btnFlow 6s ease-in-out infinite alternate;
     border-color: transparent;
     color: #060818;
     font-weight: 650;
@@ -484,10 +543,10 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: clamp(25px, 2.8vw, 32px);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -.03em;
+    font-size: clamp(26px, 2.9vw, 34px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -.015em;
     color: #fff;
   }
   .char-big {
@@ -570,6 +629,7 @@
       0 34px 64px -28px rgba(0, 0, 0, .9),
       0 0 60px -18px rgba(80, 110, 255, .55),
       inset 0 1px 0 rgba(255, 255, 255, .8);
+    animation: paperGlow 6.5s ease-in-out infinite alternate;
     overflow: hidden;
     touch-action: none;
     -webkit-user-select: none;
@@ -773,7 +833,7 @@
     background: linear-gradient(180deg, rgba(22, 25, 54, .96), rgba(11, 13, 31, .97));
     border: 1px solid rgba(170, 180, 255, .16);
     box-shadow: var(--shadow-pop), 0 0 120px -40px rgba(100, 90, 255, .55);
-    animation: cardIn .38s var(--ease) both;
+    animation: cardIn .38s var(--ease) both, borderGlow 10s ease-in-out .38s infinite alternate;
   }
   .welcome-art {
     position: relative;
@@ -811,7 +871,7 @@
     background: linear-gradient(135deg, rgba(123, 97, 255, .6), rgba(39, 224, 245, .5) 55%, rgba(255, 95, 162, .55));
     filter: blur(6px);
     opacity: .55;
-    animation: morph 12s ease-in-out infinite alternate;
+    animation: morph 9s ease-in-out infinite alternate;
     pointer-events: none;
   }
   @keyframes morph {
@@ -821,11 +881,11 @@
   .art-content { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; }
   .art-eyebrow {
     margin: 0 0 16px;
-    font-size: 10px;
-    font-weight: 750;
-    text-transform: uppercase;
-    letter-spacing: .2em;
-    color: rgba(220, 226, 255, .68);
+    font-size: 13.5px;
+    font-weight: 600;
+    font-style: italic;
+    letter-spacing: .04em;
+    color: rgba(225, 230, 255, .78);
   }
   .art-glyph {
     display: flex;
@@ -840,14 +900,24 @@
   }
   .art-glyph span:last-child {
     background: linear-gradient(120deg, #8fa4ff, #27e0f5 50%, #ff7fbb);
+    background-size: 220% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
     font-style: italic;
     margin-left: 4px;
+    animation: gradientFlow 8s ease-in-out infinite alternate;
   }
-  .art-squiggle { width: min(86%, 250px); height: 24px; margin: 16px 0 0 4px; color: #5fe3f5; filter: drop-shadow(0 0 8px rgba(60, 210, 245, .55)); }
+  .art-squiggle {
+    width: min(86%, 250px);
+    height: 24px;
+    margin: 16px 0 0 4px;
+    color: #5fe3f5;
+    stroke-dasharray: 420;
+    stroke-dashoffset: 420;
+    animation: drawIn 1.8s .3s var(--ease) forwards, squiggleGlow 4.2s ease-in-out 2.1s infinite alternate;
+  }
   .art-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 26px; }
   .art-tag {
     padding: 6px 11px;
@@ -874,20 +944,22 @@
   .welcome-body { min-width: 0; padding: clamp(22px, 3.4vw, 40px); display: flex; flex-direction: column; }
   .welcome-body h1 {
     margin: 0 0 12px;
-    font-size: clamp(30px, 3.7vw, 43px);
-    font-weight: 750;
-    line-height: 1.03;
-    letter-spacing: -.035em;
+    font-size: clamp(31px, 3.8vw, 45px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -.018em;
     color: #fff;
   }
   .welcome-body h1 em {
     display: block;
-    font-style: normal;
+    font-style: italic;
     background: var(--grad);
+    background-size: 220% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
+    animation: gradientFlow 9s ease-in-out infinite alternate;
   }
   .lede { margin: 0 0 18px; max-width: 48ch; font-size: 14px; line-height: 1.55; color: var(--muted); }
   .steps { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 10px; }
@@ -915,10 +987,9 @@
   .field-label {
     display: block;
     margin: 0 0 7px;
-    font-size: 10px;
-    font-weight: 750;
-    text-transform: uppercase;
-    letter-spacing: .16em;
+    font-size: 12.5px;
+    font-weight: 650;
+    letter-spacing: .012em;
     color: var(--muted);
     line-height: 1.3;
   }
@@ -943,7 +1014,7 @@
   .text-input:focus { outline: none; border-color: rgba(110, 190, 255, .75); background: rgba(255, 255, 255, .08); box-shadow: 0 0 0 4px rgba(90, 140, 255, .18); }
   .welcome-form { margin-top: auto; display: flex; flex-direction: column; }
   .welcome-form .text-input { height: 50px; }
-  .btn-primary { width: 100%; height: 52px; margin-top: 10px; border-radius: 15px; font-size: 15px; font-weight: 750; }
+  .btn-primary { width: 100%; height: 52px; margin-top: 10px; border-radius: 15px; font-size: 16px; font-weight: 650; letter-spacing: .012em; }
   .welcome-import {
     width: 100%;
     height: 44px;
@@ -982,7 +1053,7 @@
     background: linear-gradient(180deg, rgba(21, 24, 52, .98), rgba(10, 12, 29, .99));
     border: 1px solid rgba(170, 180, 255, .17);
     box-shadow: var(--shadow-pop), 0 0 120px -50px rgba(100, 90, 255, .5);
-    animation: cardIn .34s var(--ease) both;
+    animation: cardIn .34s var(--ease) both, borderGlow 9s ease-in-out .34s infinite alternate;
   }
   .export-head {
     flex: 0 0 auto;
@@ -995,10 +1066,10 @@
   }
   .export-head h2 {
     margin: 0;
-    font-size: clamp(24px, 2.8vw, 33px);
-    font-weight: 750;
-    line-height: 1.05;
-    letter-spacing: -.03em;
+    font-size: clamp(25px, 2.9vw, 35px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -.015em;
     color: #fff;
   }
   .export-body {
@@ -1027,11 +1098,10 @@
   .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
   .panel-head h3, .settings-heading {
     margin: 0;
-    font-size: 10px;
-    font-weight: 750;
-    text-transform: uppercase;
-    letter-spacing: .16em;
-    color: #4a5288;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .005em;
+    color: #3a4378;
     line-height: 1.4;
   }
   .pill {
@@ -1173,12 +1243,11 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 10px;
-    font-weight: 750;
-    text-transform: uppercase;
-    letter-spacing: .15em;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .005em;
     line-height: 1.4;
-    color: var(--muted);
+    color: var(--text-2);
   }
   .check-card h3 svg { width: 14px; height: 14px; color: var(--cyan); }
   .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
@@ -1223,6 +1292,8 @@
 
   .download-block { display: flex; flex-direction: column; }
   .btn-download {
+    position: relative;
+    overflow: hidden;
     width: 100%;
     height: 54px;
     padding: 0 18px;
@@ -1233,11 +1304,13 @@
     border: 0;
     border-radius: 15px;
     background: var(--grad-btn);
+    background-size: 220% 100%;
+    animation: btnFlow 6s ease-in-out infinite alternate;
     color: #070a1c;
     font-family: var(--sans);
-    font-size: 15px;
-    font-weight: 750;
-    letter-spacing: .005em;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: .012em;
     cursor: pointer;
     touch-action: manipulation;
     box-shadow: 0 16px 34px -12px rgba(86, 120, 255, .8), inset 0 1px 0 rgba(255, 255, 255, .45);
@@ -1251,13 +1324,14 @@
     padding: 0 6px;
     border-radius: 6px;
     background: rgba(6, 8, 24, .16);
-    font-size: 9.5px;
-    font-weight: 800;
-    letter-spacing: .07em;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .02em;
   }
   .btn-download:hover:not(:disabled) { filter: brightness(1.08); }
   .btn-download:active:not(:disabled) { transform: translateY(1px); }
-  .btn-download:disabled { background: rgba(255, 255, 255, .08); color: var(--muted); box-shadow: none; opacity: .7; cursor: not-allowed; }
+  .btn-download:disabled { background: rgba(255, 255, 255, .08); color: var(--muted); box-shadow: none; opacity: .7; cursor: not-allowed; animation: none; }
+  .btn-download:disabled::after { display: none; }
   .btn-share {
     width: 100%;
     height: 42px;
@@ -1295,12 +1369,11 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 10px;
-    font-weight: 750;
-    text-transform: uppercase;
-    letter-spacing: .15em;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .005em;
     line-height: 1.4;
-    color: var(--muted);
+    color: var(--text-2);
   }
   .install-card h3 svg { width: 14px; height: 14px; color: var(--pink); }
   .install-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
@@ -1490,6 +1563,8 @@
   <span class="orb o2"></span>
   <span class="orb o3"></span>
   <span class="orb o4"></span>
+  <span class="orb o5"></span>
+  <span class="orb o6"></span>
   <span class="bg-grid"></span>
   <span class="bg-grain"></span>
 </div>
@@ -1505,9 +1580,9 @@
           <path d="M3 15.5c19-11 33-11 48-1s29 10 47-1 28-12 45-2 29 11 46 1 32-11 56-4" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div class="art-tags">
-          <span class="art-tag">A–Z</span>
-          <span class="art-tag">a–z</span>
-          <span class="art-tag">0–9</span>
+          <span class="art-tag">A to Z</span>
+          <span class="art-tag">a to z</span>
+          <span class="art-tag">0 to 9</span>
           <span class="art-tag">! ? &amp; @ #</span>
           <span class="art-tag">∑ √ ∞ ≤ α</span>
         </div>
@@ -1529,7 +1604,7 @@
         </li>
         <li>
           <span class="step-num">3</span>
-          <div><strong>Preview and download</strong><p>Fine-tune the ink, then save a <strong>.ttf</strong> file. Import a font any time to edit it.</p></div>
+          <div><strong>Preview and download</strong><p>Adjust the ink, then save a <strong>.ttf</strong> file. Import a font any time to edit it.</p></div>
         </li>
       </ol>
       <form class="welcome-form" id="welcomeForm" novalidate>
@@ -1560,7 +1635,7 @@
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18.5c1.3-6 3-11 4.2-11 1 0 2 5 3.3 11M6.2 14.8c1.7-.7 3.7-1 5.9-.9"/><path d="M14.6 19c1.5.9 3.4.7 5.2-.5"/></svg>
       </span>
-      <span class="brand-name">fontery</span>
+      <span class="brand-name">Fontery</span>
       <span class="brand-tag">Studio</span>
     </div>
 
@@ -1746,7 +1821,7 @@
           <button class="btn-download" id="downloadBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M4.5 20h15"/></svg>
             Download font
-            <span class="file-pill">.TTF</span>
+            <span class="file-pill">.ttf</span>
           </button>
           <button class="btn btn-ghost btn-share" id="shareBtn" type="button" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 7.5l4-4 4 4"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>
@@ -1771,7 +1846,7 @@
             <li><span class="install-num">3</span><p>In <strong>Files</strong>, touch and hold the <strong>.ttf</strong> file, tap <strong>Share</strong>, and choose the font app. Then tap its <strong>Install</strong> button and allow the profile.</p></li>
             <li><span class="install-num">4</span><p>Open <strong>Settings → Profile Downloaded</strong> (or <strong>General → VPN &amp; Device Management</strong>) and tap <strong>Install</strong>. Check for your font in <strong>Settings → General → Fonts</strong>.</p></li>
           </ol>
-          <p class="install-foot">On a Mac or PC, just open the downloaded <strong>.ttf</strong> file and choose Install. Your font is a standard TrueType file and works in any app that supports installed fonts.</p>
+          <p class="install-foot">On a Mac or Windows computer, just open the downloaded <strong>.ttf</strong> file and choose Install. Your font is a standard TrueType file and works in any app that supports installed fonts.</p>
         </div>
       </section>
     </div>
@@ -1795,7 +1870,7 @@
   });
 
   const GROUPS = Object.freeze([
-    Object.freeze({ id: 'upper', tab: 'ABC', label: 'Uppercase', chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', required: true }),
+    Object.freeze({ id: 'upper', tab: 'Aa', label: 'Uppercase', chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', required: true }),
     Object.freeze({ id: 'lower', tab: 'abc', label: 'Lowercase', chars: 'abcdefghijklmnopqrstuvwxyz', required: true }),
     Object.freeze({ id: 'digits', tab: '123', label: 'Numbers', chars: '0123456789', required: true }),
     Object.freeze({ id: 'punct', tab: '?!#', label: 'Punctuation', chars: "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~", required: true }),
@@ -2980,7 +3055,7 @@
       glyphs[ch] = { contours: contours, x0: xMin, advance: adv };
       found++;
     }
-    if (!found) throw new Error('This font has none of the characters Fontery supports (A–Z, a–z, 0–9, punctuation, math).');
+    if (!found) throw new Error('This font has none of the characters Fontery supports (A to Z, a to z, 0 to 9, punctuation, math).');
 
     /* Normalize the outlines into Fontery's vertical space: the capital height
        becomes 576 font units, matching letters written on the paper guides.
@@ -3247,7 +3322,7 @@
       const t = time || new Date();
       els.autosaveText.textContent = 'Autosaved ' + String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0');
     } else {
-      els.autosaveText.textContent = 'Autosave off — save a backup file';
+      els.autosaveText.textContent = 'Autosave off. Save a backup file.';
     }
   }
 
@@ -3689,14 +3764,14 @@
     hline(DESIGN.descLine, 'rgba(84, 96, 190, .42)', 1, [1, 6]);
     c.setLineDash([]);
     hline(DESIGN.baseLine, 'rgba(64, 76, 170, .62)', 1.5, []);
-    c.font = '700 11px "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif';
-    c.fillStyle = 'rgba(74, 86, 170, .82)';
+    c.font = 'italic 600 12px "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
+    c.fillStyle = 'rgba(70, 82, 166, .86)';
     c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-    c.fillText('ASCENDER', 30, DESIGN.ascLine - 6);
-    c.fillText('CAP HEIGHT', 30, DESIGN.capLine - 6);
-    c.fillText('X-HEIGHT', 30, DESIGN.xLine - 6);
-    c.fillText('BASELINE', 30, DESIGN.baseLine + 15);
-    c.fillText('DESCENDER', 30, DESIGN.descLine + 15);
+    c.fillText('Ascender', 30, DESIGN.ascLine - 6);
+    c.fillText('Cap height', 30, DESIGN.capLine - 6);
+    c.fillText('X height', 30, DESIGN.xLine - 6);
+    c.fillText('Baseline', 30, DESIGN.baseLine + 15);
+    c.fillText('Descender', 30, DESIGN.descLine + 15);
     c.restore();
   }
 
@@ -4324,7 +4399,7 @@
     if (all.warnCount) {
       addLi('is-warn', all.warnCount === 1 ? '1 character needs a look. Tap it below to fix it.' : all.warnCount + ' characters need a look. Tap one below to fix it.');
     } else {
-      addLi('', 'No size, edge or guide-line problems found.');
+      addLi('', 'No size, edge or guide line problems found.');
     }
     if (lastCheck.error) addLi('is-bad', 'Font file problem: ' + lastCheck.error);
     else if (lastCheck.built) addLi('', 'Font file built: ' + lastCheck.built.fileSize.toLocaleString('en-US') + ' bytes, ' + lastCheck.built.mappedCount + ' characters mapped.');
@@ -4800,7 +4875,7 @@
     els.autosaveText.textContent = 'Autosaves on this device';
   } else {
     els.autosaveNote.classList.add('is-off');
-    els.autosaveText.textContent = 'Autosave off — save a backup file';
+    els.autosaveText.textContent = 'Autosave off. Save a backup file.';
   }
   renderAll(true);
   requestAnimationFrame(function () { resizeCanvas(); });
